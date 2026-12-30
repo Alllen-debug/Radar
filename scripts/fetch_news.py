@@ -309,11 +309,13 @@ MACRO = re.compile(r"\b(Fed|FOMC|Powell|rate (cut|hike|decision)s?|cuts? (intere
                    r"ריבית|בנק ישראל|הפדרל|הפד\b|אינפלציה|מדד המחירים|מיתון|מכסים|תשואות האג\"ח|שיא כל הזמנים|"
                    r"שיא חדש|קריסה|צונח|צנח|נופל|מזנק|זינק|התרסקות", re.I)
 INDEX = re.compile(r"S&P|Nasdaq|Dow|Wall Street|וול סטריט|נאסד\"ק|ת\"א[- ]?(35|125|90)|הבורסה בת\"א|מדד ת\"א", re.I)
-EVENT = re.compile(r"\b(earnings|results|quarter(ly)?|guidance|outlook|forecast|revenue|profit|beats?|miss(es)?|"
-                   r"downgrade[sd]?|upgrade[sd]?|price target|acquir\w*|merger|buyout|takeover|deal|FDA|approval|"
-                   r"lawsuit|sues?|probe|investigation|CEO|resign\w*|layoffs?|buyback|dividend|offering|IPO|"
-                   r"contract|order)\b|דוח|רבעון|תחזית|הכנסות|רווח|הפסד|מיזוג|רכישת|רוכשת|עסקה|הנפקה|"
-                   r"דיבידנד|מנכ\"ל|התפטר|פיטורים|חוזה|הזמנה|תביעה|חקירה|שדרוג|הורדת המלצה|מחיר יעד", re.I)
+EVENT = re.compile(r"\b(earnings|results|quarterly|guidance|beats?|misses|downgrade[sd]?|upgrade[sd]?|acquir\w*|"
+                   r"merger|buyout|takeover|FDA|approval|lawsuit|sues?|probe|investigation|CEO|resign\w*|layoffs?|"
+                   r"offering|IPO|contract)\b|דוחות|רבעון|תחזית|מיזוג|רכישת|רוכשת|הנפקה|תשקיף|מנכ\"ל|התפטר|"
+                   r"פיטורים|חוזה|הזמנה גדולה|תביעה|חקירה|שדרוג|הורדת המלצה", re.I)
+MINOR = re.compile(r"\b(dividend|buyback|price target|revenue|profit|order|deal)\b|דיבידנד|מחיר יעד|הכנסות|רווח|עסקה", re.I)
+OPINION = re.compile(r"\?|\b(I'd|I’d|my |should you|is it|buy now|only one|best stock|top \d+|\d+ stocks?|"
+                     r"narrative|undervalued|overvalued|bull case|bear case)\b", re.I)
 PREMIER = ("reuters", "bloomberg", "wall street journal", "wsj", "cnbc", "financial times", "ft.com", "associated press",
            "ap news", "barron", "marketwatch", "גלובס", "כלכליסט", "דה מרקר", "themarker", "ice", "ביזפורטל")
 TOKEN = re.compile(r"[a-z0-9\u0590-\u05ff]{3,}")
@@ -325,8 +327,12 @@ def toks(t):
     return {w for w in TOKEN.findall(t.lower()) if w not in STOP}
 
 
-def score_items(items):
-    tk = [toks(x["t"]) for x in items]
+def score_items(items, names=()):
+    # company names are left out when matching stories, or every story about a company looks the same
+    drop = set()
+    for n in names:
+        drop |= toks(n)
+    tk = [toks(x["t"]) - drop for x in items]
     for i, x in enumerate(items):
         t = x["t"]
         src = x["src"].lower()
@@ -337,6 +343,10 @@ def score_items(items):
             imp += 3 if (INDEX.search(t) or re.search(r"Fed|FOMC|ריבית|בנק ישראל|הפד|אינפלציה|CPI", t, re.I)) else 2
         if ev:
             imp += 2
+        elif x["sids"] and x["kind"] != "filing" and MINOR.search(t):
+            imp += 1
+        if OPINION.search(t):
+            imp -= 1
         if x["kind"] == "filing":
             imp += 2 if "8-K" in t or "6-K" in t else 1
         if any(p in src for p in PREMIER):
@@ -348,11 +358,11 @@ def score_items(items):
                 if j == i or y["src"] in srcs:
                     continue
                 inter = len(tk[i] & tk[j])
-                if inter >= 3 and inter / max(1, min(len(tk[i]), len(tk[j]))) >= 0.5:
+                if inter >= 3 and inter / max(1, min(len(tk[i]), len(tk[j]))) >= 0.6:
                     srcs.add(y["src"])
         cov = len(srcs)
         imp += min(cov - 1, 2)
-        x["imp"] = min(imp, 6)
+        x["imp"] = max(0, min(imp, 6))
         x["cov"] = cov
 
 # ---------- main ----------
@@ -454,7 +464,11 @@ def main():
             and not JUNK.search(x["t"])]
     keep.sort(key=lambda x: x["at"], reverse=True)
     keep = keep[: conf.get("max_items", 600)]
-    score_items(keep)
+    names = []
+    for s in stocks:
+        c = stock_conf(s, conf)
+        names += c["en"] + c["he"] + [s.get("name_en", ""), s.get("name_he", ""), s["ticker"]]
+    score_items(keep, names)
 
     # ---- prices ----
     quotes = dict(old.get("quotes", {}))
