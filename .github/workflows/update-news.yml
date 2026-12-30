@@ -19,7 +19,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -44,6 +44,12 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: python3 scripts/fetch_news.py
+
+      - name: Fetch charts and data for the Stocks tab
+        continue-on-error: true
+        env:
+          PAGES_BASE: ${{ steps.pages.outputs.base_url }}
+        run: python3 scripts/fetch_market.py
 
       # Once a day the data is also saved in the repository. That keeps a copy,
       # and keeps GitHub from pausing the schedule (it pauses after 60 quiet days).
