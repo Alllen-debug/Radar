@@ -1,6 +1,6 @@
 /* Radar service worker: the app opens offline, but data is always taken from the network first.
    Bump VERSION when index.html changes so phones pick up the new page. */
-const VERSION = 'radar-v1';
+const VERSION = 'radar-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.svg'];
 const DATA = /\/(live\.json|live\.js|data\.js|history\.js)$/;
 

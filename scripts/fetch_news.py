@@ -315,7 +315,7 @@ EVENT = re.compile(r"\b(earnings|results|quarter(ly)?|guidance|outlook|forecast|
                    r"contract|order)\b|דוח|רבעון|תחזית|הכנסות|רווח|הפסד|מיזוג|רכישת|רוכשת|עסקה|הנפקה|"
                    r"דיבידנד|מנכ\"ל|התפטר|פיטורים|חוזה|הזמנה|תביעה|חקירה|שדרוג|הורדת המלצה|מחיר יעד", re.I)
 PREMIER = ("reuters", "bloomberg", "wall street journal", "wsj", "cnbc", "financial times", "ft.com", "associated press",
-           "ap news", "barron", "marketwatch", "גלובס", "כלכליסט", "דה מרקר", "themarker", "ice", "ביזפורטל", "sec edgar")
+           "ap news", "barron", "marketwatch", "גלובס", "כלכליסט", "דה מרקר", "themarker", "ice", "ביזפורטל")
 TOKEN = re.compile(r"[a-z0-9\u0590-\u05ff]{3,}")
 STOP = set("the and for with from that this into its are was has have will after over amid says stock stocks shares "
            "של על עם את זה כי גם אחרי לא הוא היא מניית מניות".split())
@@ -331,7 +331,7 @@ def score_items(items):
         t = x["t"]
         src = x["src"].lower()
         macro = bool(MACRO.search(t)) and (bool(INDEX.search(t)) or not x["sids"]) and x["kind"] != "filing"
-        ev = bool(x["sids"]) and bool(EVENT.search(t))
+        ev = bool(x["sids"]) and x["kind"] != "filing" and bool(EVENT.search(t))
         imp = 0
         if macro:
             imp += 3 if (INDEX.search(t) or re.search(r"Fed|FOMC|ריבית|בנק ישראל|הפד|אינפלציה|CPI", t, re.I)) else 2

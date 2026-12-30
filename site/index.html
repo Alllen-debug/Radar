@@ -47,7 +47,7 @@ html{scroll-padding-top:90px}
 #inst{flex:none}
 @media(max-width:819px){
  .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
- .nav{position:fixed;bottom:0;inset-inline:0;z-index:25;display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .nav{position:fixed;bottom:0;inset-inline:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
  .nav a{flex-direction:column;gap:2px;justify-content:center;font-size:12px;min-height:56px;padding:4px 2px;border-radius:12px}
  .nav a.on{background:none;color:var(--ink)}
  .nav a.on svg{color:var(--rose)}
@@ -162,6 +162,7 @@ select,input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:6p
 
 /* news cards */
 .lv{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lvi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 14px}.lvi>a{color:var(--ink);text-decoration:none;font-weight:500;line-height:1.45;display:block}.lvi>a:hover{text-decoration:underline}.lvi>a[dir=ltr]{text-align:left}.lvm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:5px;color:var(--mut);font-size:12.5px}.lvm .tag{margin:0}.lvi.nw{border-color:var(--sky)}.lvh{margin:16px 0 8px;font-size:15px;color:var(--mut)}
+.mk{background:linear-gradient(180deg,rgba(255,210,127,.10),transparent);border:1px solid rgba(255,210,127,.45);border-radius:var(--r);padding:12px 14px}.mk h3{margin:0 0 8px;color:var(--gold);font-size:16px}.mk .lv{gap:6px}.mk .lvi{background:var(--panel)}.lvi{position:relative;padding-inline-end:44px}.lvx{position:absolute;top:8px;inset-inline-end:6px;width:32px;height:32px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);cursor:pointer;font-size:14px;line-height:1}.lvx:hover{color:var(--ink)}.lvi.gone{opacity:0;transition:opacity .3s}.lvi .why{color:var(--gold);font-size:12.5px}.ufeed{display:grid;gap:10px}.ufeed>.fi{margin:0}.more-btn{display:block;margin:14px auto 0}.sub{margin-top:10px}.sub summary{cursor:pointer;color:var(--sky)}
 .fl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .fi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .fi .fim{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;color:var(--mut)}
@@ -271,7 +272,6 @@ footer{max-width:1120px;margin:24px auto 0;padding:20px 16px 40px;border-top:1px
   <nav class="nav" aria-label="ניווט ראשי">
     <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>היום</span></a>
     <a href="#candidates" data-v="stocks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19 9 13l4 3 7-9"/><path d="M15 7h5v5"/></svg><span>מניות</span></a>
-    <a href="#feed" data-v="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>חדשות</span></a>
     <a href="#mine" data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><span>שלי</span><span class="badge" id="nb-al" hidden></span></a>
     <a href="#more" data-v="more"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>עוד</span></a>
   </nav>
@@ -286,7 +286,7 @@ footer{max-width:1120px;margin:24px auto 0;padding:20px 16px 40px;border-top:1px
 <div id="view"></div>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<div class="cbar" id="cbar" hidden><span id="cbar-t"></span><button class="btn" id="cbar-clear">ניקוי</button><a class="btn pri" href="#compare">להשוואה</a></div>
+<div class="cbar" id="cbar" hidden><span id="cbar-t"></span><button class="btn" id="cbar-clear">ניקוי</button><button class="btn pri" id="cbar-go">להשוואה</button></div>
 <div class="dialog" id="dlg" hidden><div class="card"><h3>לאפס את מה שלמדתי?</h3><p class="note">כל הסימונים של "מעניין", "פחות מעניין" והכוכבים יימחקו, והאתר יחזור לסדר הרגיל.</p><div class="act"><button class="btn pri" id="dlg-yes">לאפס</button><button class="btn" id="dlg-no">ביטול</button></div></div></div>
 <div class="dialog" id="pfdlg" hidden><div class="card"><h3>לאפס את התיק הווירטואלי?</h3><p class="note">כל הקניות והמכירות המדומות יימחקו, והתיק יתחיל מחדש עם הסכומים שבחרת.</p><div class="act"><button class="btn pri" id="pfdlg-yes">לאפס</button><button class="btn" id="pfdlg-no">ביטול</button></div></div></div>
 <footer>
@@ -454,43 +454,92 @@ const perName={m1:'בחודש האחרון',y1:'בשנה האחרונה',y5:'ב-
 /* ---------- views ---------- */
 const V={};
 const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],MON_L=['בינואר','בפברואר','במרץ','באפריל','במאי','ביוני','ביולי','באוגוסט','בספטמבר','באוקטובר','בנובמבר','בדצמבר'];
+/* ---------- what I learn about you on this device (localStorage 'radar-learn') ---------- */
+const LP=(()=>{let d={};try{d=JSON.parse(localStorage.getItem('radar-learn')||'{}')||{}}catch(e){}
+ const o=Object.assign({stk:{},src:{},tp:{},lang:{he:0,en:0},hide:{},open:{},mk:{},n:0},d);const old=Date.now()-14*864e5;
+ for(const k of ['hide','open','mk'])for(const [id,t] of Object.entries(o[k]))if(t<old)delete o[k][id];return o})();
+const lpSave=()=>{try{localStorage.setItem('radar-learn',JSON.stringify(LP))}catch(e){}};
+const bump=(o,k,v)=>{if(!k)return;o[k]=Math.round(Math.max(-6,Math.min(12,(o[k]||0)+v))*100)/100};
+const TOPIC_EN={ai:/\bAI\b|artificial intel|chip|semiconductor|Nvidia|data cent/i,defense:/defen[cs]e|drone|military|Pentagon|missile/i,health:/\bFDA\b|drug|biotech|pharma|cancer|health|trial/i,
+ finance:/\bbank|insur|fintech|credit card|lender|brokerage/i,energy:/\boil\b|\bgas\b|energy|OPEC|crude|shale/i,consumer:/retail|apparel|consumer|automaker|\bcars?\b|fashion/i,
+ infra:/infrastructure|real estate|REIT|construction|power grid|utilit|cooling/i,emerging:/India|Brazil|emerging market|Mexico|Latin America/i,
+ macro:/\bFed\b|FOMC|interest rate|inflation|\bCPI\b|recession|\bGDP\b|tariff|yields?\b|jobs report/i,deals:/acqui|merger|buyout|takeover|to buy\b/i,dividends:/dividend|buyback/i};
+const lvTp=x=>x._t||(x._t=(()=>{const s=new Set(topicsOf({},x.t));for(const [id,re] of Object.entries(TOPIC_EN))if(re.test(x.t))s.add(id);return [...s]})());
+const ageH=x=>(Date.now()-lvT(x.at))/36e5;
+const sAff=sid=>(myIds().includes(sid)?4:0)+Math.min(P.views[sid]||0,6)*.35+(LP.stk[sid]||0)*.8+(P.items[sid]||0)*2;
+const lvScore=x=>{let s=6*Math.exp(-Math.max(0,ageH(x))/16);
+ for(const id of x.sids||[])s+=sAff(id);if((x.sids||[]).length)s+=.8;
+ for(const t of lvTp(x))s+=tScore(t)*.4+(LP.tp[t]||0)*.6;
+ s+=(LP.src[x.src]||0)*.5;const L=LP.lang,tot=(L.he||0)+(L.en||0);if(tot>=6)s+=((L[x.lang]||0)/tot-.5)*2;
+ s+=(x.imp||0)*.7;if(LP.open[x.id])s-=3;return s};
+const curMine=f=>!!f.ticker&&myIds().some(id=>stockOf(id)?.ticker===f.ticker);
+const curScore=f=>{const a=(Date.now()-ms(f.date)-12*36e5)/36e5;return 6*Math.exp(-Math.max(0,a)/30)+score(f._t,f.id)*.6+(f.importance||0)*1.2+(curMine(f)?4:0)};
+const lvOpen=id=>{const x=LV.items.find(i=>i.id===id);if(!x)return;LP.open[id]=Date.now();LP.n++;
+ for(const s of x.sids||[])bump(LP.stk,s,1);bump(LP.src,x.src,.5);for(const t of lvTp(x))bump(LP.tp,t,.5);bump(LP.lang,x.lang,1);lpSave()};
+const lvHide=(id,btn)=>{const x=LV.items.find(i=>i.id===id);LP.hide[id]=Date.now();LP.n++;
+ if(x){for(const s of x.sids||[])bump(LP.stk,s,-.3);bump(LP.src,x.src,-.7);for(const t of lvTp(x))bump(LP.tp,t,-.4)}lpSave();
+ const li=btn?.closest('.lvi');if(li){li.classList.add('gone');setTimeout(()=>li.remove(),320)}
+ toast('הסתרתי את הכותרת. מעכשיו אראה פחות כותרות כאלה.')};
 const lvRow=x=>{const st=(x.sids||[]).map(stockOf).filter(Boolean),u=safeUrl(x.url),en=x.lang==='en';
- return `<li class="lvi${LV.first&&x.seen>LV.first?' nw':''}">${u?`<a href="${esc(u)}" target="_blank" rel="noopener"${en?' dir="ltr" lang="en"':''}>${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}
- <div class="lvm"><span>${lvAgo(x.at)}</span><span>· ${esc(x.src)}</span>${x.kind==='filing'?'<span class="tag hot">דיווח רשמי</span>':''}${st.map(s=>`<a class="tag" href="#s-${esc(s.id)}" dir="ltr">${esc(s.ticker)}</a>`).join('')}${en?'<span class="tag">באנגלית</span>':''}</div></li>`};
+ return `<li class="lvi${LV.first&&x.seen>LV.first?' nw':''}">${u?`<a href="${esc(u)}" target="_blank" rel="noopener" data-lvo="${esc(x.id)}"${en?' dir="ltr" lang="en"':''}>${esc(x.t)}</a>`:`<b>${esc(x.t)}</b>`}<button class="lvx" data-lvhide="${esc(x.id)}" aria-label="פחות מעניין, להסתיר">✕</button>
+ <div class="lvm"><span>${lvAgo(x.at)}</span><span>· ${esc(x.src)}</span>${x.kind==='filing'?'<span class="tag hot">דיווח רשמי</span>':''}${st.map(s=>`<a class="tag" href="#s-${esc(s.id)}" dir="ltr">${esc(s.ticker)}</a>`).join('')}${en?'<span class="tag">באנגלית</span>':''}${x.cov>2?`<span class="why">${x.cov} מקורות מדווחים</span>`:''}</div></li>`};
 const lvMine=()=>{const ids=new Set(myIds());return LV.items.filter(x=>(x.sids||[]).some(i=>ids.has(i)))};
 const lvFor=sid=>LV.items.filter(x=>(x.sids||[]).includes(sid));
 const lvTop=n=>{const ids=new Set(myIds()),cut=Date.now()-36*3600e3;const rank=x=>(lvT(x.at)>cut?2:0)+((x.sids||[]).some(i=>ids.has(i))?2:0)+((x.sids||[]).length?1:0)+(LV.first&&x.seen>LV.first?1:0);
  return LV.items.slice(0,200).map((x,i)=>({x,r:rank(x)-i/400})).sort((a,b)=>b.r-a.r).slice(0,n).map(o=>o.x)};
-V.home=()=>{const d=new Date(),h=d.getHours();const hi=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
- const fs=R.feed.slice().sort((a,b)=>score(b._t,b.id)+b.importance*.8-score(a._t,a.id)-a.importance*.8).filter(f=>P.items[f.id]!==-1).slice(0,3);
+const mustKnow=()=>{const out=[],now=Date.now(),ids=new Set(myIds()),hhm=t=>new Date(t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
+ for(const mid of ['sp500','ndx','ta35','ta125']){const q=LV.quotes['mk-'+mid],m=mkOf(mid);if(!q||q.chg==null||!m||now-lvT(q.t)>30*36e5)continue;const a=Math.abs(q.chg);
+  if(a>=1.5)out.push({id:'q-'+mid+'-'+String(q.t).slice(0,10),imp:5+Math.min(2,a/2),at:lvT(q.t),html:`<b>${esc(m.name_he)} ${q.chg>0?'עלה':'ירד'} ב-${nf(a,1)}%</b> ביום המסחר האחרון (נכון ל-${hhm(q.t)}). תנועה חריגה של כל השוק.`,href:'#markets'})}
+ for(const s of R.stocks){const q=LV.quotes[s.id];if(!q||q.chg==null||now-lvT(q.t)>30*36e5)continue;const a=Math.abs(q.chg),mine=ids.has(s.id);
+  if(a>=(mine?4:7))out.push({id:'q-'+s.id+'-'+String(q.t).slice(0,10),imp:mine?4.6:4.1,at:lvT(q.t),html:`<b>${nmh(s)} ${q.chg>0?'זינקה':'צנחה'} ב-${nf(a,1)}%</b> ביום המסחר האחרון${mine?', והיא במעקב שלך':''}.`,href:'#s-'+s.id})}
+ const picked=[];const tok=t=>new Set(String(t).toLowerCase().match(/[a-z0-9\u0590-\u05ff]{3,}/g)||[]);
+ for(const x of LV.items){if((x.imp||0)<4||ageH(x)>30||LP.hide[x.id])continue;const tk=tok(x.t);
+  if(picked.some(p=>{let n=0;for(const w of tk)if(p.has(w))n++;return n>=3}))continue;picked.push(tk);
+  out.push({id:x.id,imp:x.imp+((x.sids||[]).some(i=>ids.has(i))?1:0),at:lvT(x.at),x})}
+ const y=new Date(now-36e5*36).toISOString().slice(0,10);
+ for(const f of R.feed)if((f.importance||0)>=3&&String(f.date)>=y)out.push({id:'f-'+f.id,imp:4,at:ms(f.date),f});
+ return out.filter(o=>!LP.mk[o.id]).sort((a,b)=>b.imp-a.imp||b.at-a.at).slice(0,4)};
+const mkRow=o=>o.x?lvRow(o.x).replace(/<button class="lvx"[^>]*>✕<\/button>/,`<button class="lvx" data-mkok="${esc(o.id)}" aria-label="ראיתי, להסיר מהרשימה">✓</button>`)
+ :o.f?`<li class="lvi"><a href="${esc(safeUrl(o.f.url)||'#home')}" target="_blank" rel="noopener">${esc(o.f.title_he)}</a><button class="lvx" data-mkok="${esc(o.id)}" aria-label="ראיתי, להסיר מהרשימה">✓</button><div class="lvm"><span>${dt(o.f.date)}</span><span>· ${esc(o.f.source||'')}</span><span class="tag hot">${esc(o.f.kind_he||'')}</span></div></li>`
+ :`<li class="lvi"><a href="${esc(o.href)}">${o.html}</a><button class="lvx" data-mkok="${esc(o.id)}" aria-label="ראיתי, להסיר מהרשימה">✓</button></li>`;
+const feedAll=()=>{const ids=new Set(myIds()),ff=UI.hf||'fit',pin=new Set(mustKnow().map(o=>o.id));
+ const mkOfCur=f=>f.market_he==='ישראל'?'il':f.market_he==='ארה"ב'?'us':'em';
+ let L=[...LV.items.filter(x=>!LP.hide[x.id]&&!pin.has(x.id)).map(x=>({k:'lv',x,at:lvT(x.at),s:lvScore(x),mine:(x.sids||[]).some(i=>ids.has(i)),mk:x.mk})),
+  ...R.feed.filter(f=>P.items[f.id]!==-1&&!pin.has('f-'+f.id)).map(f=>({k:'cur',x:f,at:ms(f.date)+12*36e5,s:curScore(f),mine:curMine(f),mk:mkOfCur(f)}))];
+ if(ff==='mine')L=L.filter(o=>o.mine);else if(ff==='il'||ff==='us')L=L.filter(o=>o.mk===ff);
+ return L.sort(ff==='new'?(a,b)=>b.at-a.at:(a,b)=>b.s-a.s)};
+const feedBlock=()=>{const L=feedAll(),n=UI.hn||20,ff=UI.hf||'fit';
+ return `<section class="blk" id="feedblk"><div class="bh"><h3>${learned()||LP.n?'הפיד שלך':'חדשות ועדכונים'}</h3></div>
+ <div class="chips one">${seg('hf',[['fit','בשבילך'],['new','הכי חדש'],['mine','המניות שלי'],['il','ישראל'],['us','ארה"ב']],ff)}</div>
+ ${L.length?`<div class="ufeed">${L.slice(0,n).map(o=>o.k==='lv'?`<ul class="lv">${lvRow(o.x)}</ul>`:feedItem(o.x)).join('')}</div>
+ ${L.length>n?`<button class="btn more-btn" id="hmore">להציג עוד (${L.length-n})</button>`:''}`
+ :`<p class="empty">${ff==='mine'?'אין כרגע ידיעות על המניות שבמעקב שלך. ☆ על מניה מוסיף אותה.':'אין כרגע ידיעות שמתאימות לסינון הזה.'}</p>`}
+ <p class="note">${ff==='fit'?'הסדר לומד ממה שאתה פותח, מסמן בכוכב, מסמן "מעניין" או מסתיר ב-✕, ונשמר רק במכשיר הזה. ':''}${LV.gen?`איסוף אחרון: ${lvAgo(LV.gen)}.`:''}</p></section>`};
+V.home=()=>{const d=new Date(),hr=d.getHours();const hi=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':hr<21?'ערב טוב':'לילה טוב';
  const cs=R.stocks.slice().sort((a,b)=>score(b._t,b.id)-score(a._t,a.id)).filter(s=>P.items[s.id]!==-1&&!myIds().includes(s.id)).slice(0,6);
- const best=R.markets.slice().sort((a,b)=>(b.m1??-1e9)-(a.m1??-1e9))[0];
- const mine=myIds().map(stockOf);
- const movers=mine.map(s=>({s,v:dayChg(s)})).filter(x=>x.v!=null).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
- const sum=[best?`${esc(best.name_he)} הוביל את השווקים בחודש האחרון, עם ${pct(best.m1)}.`:'',
-  movers[0]?`מהמניות שלך, ${nmh(movers[0].s)} זזה הכי הרבה ביום האחרון: ${pct(movers[0].v)}.`:''].join(' ');
- return `<section class="hello"><p class="date">יום ${DAYS[d.getDay()]}, ${d.getDate()} ${MON_L[d.getMonth()]}</p><h2>${hi}</h2><p class="sum">${sum}</p></section>
+ const mine=myIds().map(stockOf);const mk=mustKnow();
+ return `<section class="hello"><p class="date">יום ${DAYS[d.getDay()]}, ${d.getDate()} ${MON_L[d.getMonth()]}</p><h2>${hi}</h2></section>
  ${alertTop()}
  <section class="blk"><div class="bh"><h3>השווקים</h3>${seg('mper',[['m1','חודש'],['y1','שנה'],['y5','5 שנים']],UI.mper)}</div>
   ${rail('rail-mk',R.markets.map(mktCard).join(''),'mk')}</section>
- ${LV.items.length?`<section class="blk"><div class="bh"><h3>מבזקים מהשעות האחרונות</h3><a href="#feed">לכל המבזקים</a></div><ul class="lv">${lvTop(6).map(lvRow).join('')}</ul></section>`:''}
- <section class="blk"><div class="bh"><h3>המניות שלי</h3><a href="#mine">הכול</a></div>
-  ${mine.length?`<div class="wl">${mine.map(watchRow).join('')}</div>`:'<div class="empty">עוד לא בחרת מניות. לחץ על ☆ בכרטיס של מניה, והיא תופיע כאן כל יום עם המחיר והמגמה שלה.</div>'}
-  ${pfMini()}</section>
- <section class="blk"><div class="bh"><h3>${learned()?'3 ידיעות שבחרתי בשבילך':'3 דברים שכדאי לדעת'}</h3><a href="#feed">לכל החדשות</a></div>
-  <div class="fl">${fs.map(feedItem).join('')}</div></section>
+ ${mk.length?`<section class="blk mk"><h3>חייב לדעת</h3><ul class="lv">${mk.map(mkRow).join('')}</ul><p class="note" style="margin:6px 0 0">תנועות חריגות בשוק ובמניות שלך, וידיעות שהרבה מקורות מדווחים עליהן. ✓ מסיר מהרשימה.</p></section>`:''}
+ ${mine.length?`<section class="blk"><div class="bh"><h3>המניות שלי</h3><a href="#mine">הכול</a></div><div class="wl">${mine.map(watchRow).join('')}</div>${pfMini()}</section>`:''}
+ ${feedBlock()}
  <section class="blk"><div class="bh"><h3>${learned()?'מניות שאולי יתאימו לך':'מועמדי השבוע'}</h3>${railNav('rail-c')}</div>
   ${rail('rail-c',cs.map(card).join(''))}
   <p class="note"><a href="#candidates">לכל המניות, לטבלה ולמפה</a></p></section>
- <section class="blk"><div class="bh"><h3>מה מעניין אותך?</h3></div><p class="note" style="margin:0">סמן נושאים, והמסך הזה יסתדר לפיהם.</p>
+ <section class="blk"><div class="bh"><h3>מה מעניין אותך?</h3></div><p class="note" style="margin:0">סמן נושאים, והפיד יסתדר לפיהם.</p>
   <div class="chips">${TOPICS.map(t=>`<button class="chip like" data-topic="${t.id}" aria-pressed="${P.topics[t.id]===1}">${esc(t.name)}</button>`).join('')}</div>
   <details><summary>מה למדתי עליך עד עכשיו</summary><div class="body" id="learned">${learnedPanel()}</div></details></section>`};
 const learnedPanel=()=>{const rows=TOPICS.map(t=>({t,s:tScore(t.id)})).filter(r=>r.s!==0).sort((a,b)=>b.s-a.s);const mx=Math.max(1,...rows.map(r=>Math.abs(r.s)));
- const where=mode==='db'?'הסימונים נשמרים בחשבון שלך באתר, וכשאני מעדכן את האתר אני קורא אותם כדי לבחור מועמדים וידיעות שמתאימים לך.':mode==='local'?'הסימונים נשמרים רק בדפדפן הזה, ואני לא רואה אותם. כדי שאלמד מהם, כתוב לי בצ\'אט מה מעניין אותך.':'טוען את הסימונים שלך...';
+ const lpTop=Object.entries(LP.stk).filter(([id,v])=>v>0&&stockOf(id)).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([id])=>nmh(stockOf(id)));
+ const lpSrc=Object.entries(LP.src).filter(([,v])=>v>=1).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([s])=>esc(s));
+ const lpLine=LP.n?`<p class="note">מהכותרות שפתחת (${LP.n} פעולות)${lpTop.length?`, אתה קורא הכי הרבה על ${lpTop.join(', ')}`:''}${lpSrc.length?`, ובעיקר מ-${lpSrc.join(', ')}`:''}.</p>`:'';
+ const where=mode==='db'?'הסימונים נשמרים בחשבון שלך באתר, וכשאני מעדכן את האתר אני קורא אותם כדי לבחור מועמדים וידיעות שמתאימים לך.':mode==='local'?'הכול נשמר רק במכשיר הזה. מי שפותח את האפליקציה בטלפון אחר מקבל פיד משלו.':'טוען את הסימונים שלך...';
  return `<div class="card">${rows.length?rows.map(r=>`<div class="tb"><a href="#t-${r.t.id}">${esc(r.t.name)}</a><div class="tr"><i style="right:0;width:${Math.abs(r.s)/mx*100}%;background:${r.s>0?'var(--rose)':'var(--dusk)'}"></i></div><span class="note">${r.s>0?'מעניין':'פחות'}</span></div>`).join(''):'<p class="note">עוד לא סימנת כלום. כל לחיצה על "מעניין", "פחות מעניין" או כוכב מלמדת אותי.</p>'}
- <p class="note">${where}</p>${learned()?'<button class="btn" id="reset">לאפס את מה שלמדתי</button>':''}</div>`};
-V.more=()=>`<h2>עוד</h2><p class="lead">כל שאר הכלים של הרדאר.</p>
- <div class="list">${[['markets','שווקים ומדדים','ת"א 35, S&P 500, נאסד"ק והשווקים המתעוררים'],['topics','נושאים','כל המניות והידיעות לפי נושא, מבינה מלאכותית ועד דיבידנדים'],['whatif','מה אילו','כמה היה שווה היום סכום שהיה מושקע בעבר, מול המדד'],['compare','השוואה','עד 3 מניות זו לצד זו, עם הנתון הטוב בכל שורה'],['learn','מילון מונחים','מכפיל רווח, דיבידנד ועוד, בשפה פשוטה']].map(([h,t,d])=>`<a href="#${h}">${t}<small>${d}</small></a>`).join('')}</div>
+ ${lpLine}<p class="note">${where}</p>${learned()||LP.n?'<button class="btn" id="reset">לאפס את מה שלמדתי</button>':''}</div>`};
+V.more=()=>`<h2>עוד</h2><p class="lead">כל שאר הכלים של הרדאר. "מה אילו" ו"השוואה" נמצאים עכשיו בדף של כל מניה.</p>
+ <div class="list">${[['markets','שווקים ומדדים','ת"א 35, S&P 500, נאסד"ק והשווקים המתעוררים'],['topics','נושאים','כל המניות והידיעות לפי נושא, מבינה מלאכותית ועד דיבידנדים'],['learn','מילון מונחים','מכפיל רווח, דיבידנד ועוד, בשפה פשוטה']].map(([h,t,d])=>`<a href="#${h}">${t}<small>${d}</small></a>`).join('')}</div>
  <h3 style="margin-top:24px">מה למדתי עליך</h3><div id="learned">${learnedPanel()}</div>`;
 V.topics=()=>`<a class="back" href="#candidates">→ כל המניות</a><h2>נושאים</h2><p class="lead">כל המניות והידיעות מחולקות לפי נושא. לחץ על נושא כדי לראות הכול עליו, או סמן "מעניין אותי".</p>
  <div class="grid">${TOPICS.map(t=>{const ns=R.stocks.filter(s=>s._t.includes(t.id)).length,nf_=R.feed.filter(f=>f._t.includes(t.id)).length;
@@ -516,22 +565,7 @@ const cmap=list=>{const pts=list.filter(s=>s._g!=null&&num(s.multiples?.pe)!=nul
  <div class="svgbox" id="map" data-pts='${esc(JSON.stringify(pts.map(s=>({id:s.id,t:s.ticker,n:nm(s),x:s._g,y:+s.multiples.pe,st:s.style}))))}'><svg role="img" aria-label="מפת מועמדים לפי צמיחה ומכפיל רווח"></svg><div class="tip" hidden></div></div>
  ${miss.length?`<p class="note">לא על המפה, כי חסר להן נתון: ${miss.map(s=>nmh(s)).join(', ')}.</p>`:''}`};
 const fsorts={fit:(a,b)=>score(b._t,b.id)+b.importance-score(a._t,a.id)-a.importance,new:(a,b)=>String(b.date).localeCompare(a.date),imp:(a,b)=>b.importance-a.importance||String(b.date).localeCompare(a.date)};
-V.feed=()=>{const fv=UI.fv||'live';const top=`<h2>חדשות והזדמנויות</h2><div class="chips one">${seg('fv',[['live','מבזקים חיים'],['picked','ידיעות שבחרתי']],fv)}</div>`;
- if(fv==='live'){const lf=UI.lf||'all';const ids=new Set(myIds());
-  const list=LV.items.filter(x=>lf==='all'||(lf==='mine'?(x.sids||[]).some(i=>ids.has(i)):lf==='stocks'?(x.sids||[]).length:x.mk===lf)).slice(0,80);
-  const off=LV.status?.['SEC EDGAR']?.off;
-  return `${top}<p class="lead">כותרות שנאספות לבד כל 20 דקות בערך מ-Google News, Yahoo Finance, גלובס${off?'':' ודיווחים רשמיים ל-SEC'}. אלה כותרות בלבד, בלי ההסבר שלי, אז כדאי לפתוח את המקור לפני שמחליטים משהו.</p>
-  <div class="chips one">${seg('lf',[['all','הכול'],['mine','המניות שלי'],['stocks','מניות ברדאר'],['il','ישראל'],['us','ארה"ב']],lf)}</div>
-  ${list.length?`<ul class="lv">${list.map(lvRow).join('')}</ul>`:`<p class="empty">${LV.items.length?'אין כרגע מבזקים שמתאימים לסינון הזה.':'עוד לא נאספו מבזקים. הם יופיעו כאן אחרי ההרצה הראשונה של שרת החדשות.'}</p>`}
-  ${LV.gen?`<p class="note">איסוף אחרון: ${lvAgo(LV.gen)}.</p>`:''}`}
- const list=R.feed.filter(f=>(!UI.ff.market||f.market_he===UI.ff.market)&&(!UI.ff.topic||f._t.includes(UI.ff.topic))).sort(fsorts[UI.fsort]);
- const chip=(v,l)=>`<button class="chip" data-ff="market" data-v="${esc(v)}" aria-pressed="${UI.ff.market===v}">${l}</button>`;
- return `${top}<p class="lead">ידיעות מהשבועות האחרונים שעשויות לרמוז על הזדמנות או על שינוי. "מעניין" מלמד אותי מה להביא לך. זו נקודת פתיחה לבדיקה, לא המלצה.</p>
- <div class="chips one">${chip('','הכול')}${chip('ישראל','ישראל')}${chip('ארה"ב','ארה"ב')}${chip('שווקים מתעוררים','שווקים מתעוררים')}</div>
- <div class="tools"><select data-ui="ftopic" aria-label="נושא"><option value="">כל הנושאים</option>${TOPICS.filter(t=>R.feed.some(f=>f._t.includes(t.id))).map(t=>`<option value="${t.id}"${UI.ff.topic===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select>
- <select data-ui="fsort" aria-label="מיון"><option value="fit">הכי רלוונטי לי</option><option value="new">הכי חדש</option><option value="imp">הכי חשוב</option></select></div>
- ${list.length?`<div class="fl">${list.map(feedItem).join('')}</div>`:'<p class="empty">אין ידיעות שמתאימות לסינון הזה.</p>'}`};
-
+V.feed=()=>V.home();
 V.markets=()=>`<a class="back" href="#more">→ עוד</a><h2>שווקים ומדדים</h2><p class="lead">מדד מראה איך זז סל של הרבה מניות יחד.</p>
  <div class="tools">${seg('mper',[['m1','חודש'],['y1','שנה'],['y5','5 שנים']],UI.mper)}</div>
  <div class="grid">${R.markets.map(m=>`<div class="card"><div class="note">${esc(m.kind_he)} · ${esc(m.region_he)}</div><h3 style="margin:2px 0 4px">${esc(m.name_he)}</h3><div class="price" dir="ltr">${nf(m.level)}</div>
@@ -542,6 +576,21 @@ V.mine=()=>{const mine=myIds().map(stockOf);
  return `<h2>שלי</h2>${meTabs('mine')}${alertTop()}
  <p class="lead">המניות שסימנת בכוכב, וגם מה שביקשת ממני בצ'אט.</p>
  ${mine.length?`<div class="wl">${mine.map(watchRow).join('')}</div>${pfMini()}<h3 style="margin-top:22px">בפירוט</h3><div class="grid">${mine.map(card).join('')}</div>`:'<div class="empty">עוד לא בחרת מניות. לחץ על ☆ בכרטיס של מניה, או כתוב לי בצ\'אט שם של מניה או קרן שתרצה לעקוב אחריה.</div>'}`};
+const CMPROWS=(()=>{return [['מחיר',s=>`<span dir="ltr">${cur(s.currency)}${nf(s.price?.value)}</span>`],['סוג',s=>(s.style==='growth'?'צמיחה':'ערך')+' · '+mkt(s)],['שווי שוק',s=>esc(s.market_cap_text||'אין נתון')],
+  ['תשואה בחודש',s=>pct(s.returns?.m1),s=>num(s.returns?.m1),1],['תשואה בשנה',s=>pct(s.returns?.y1),s=>num(s.returns?.y1),1],['תשואה ב-5 שנים',s=>pct(s.returns?.y5),s=>num(s.returns?.y5),1],
+  ['מכפיל רווח',s=>nf(s.multiples?.pe,1),s=>num(s.multiples?.pe),-1],['מכפיל רווח עתידי',s=>nf(s.multiples?.forward_pe,1),s=>num(s.multiples?.forward_pe),-1],['מחיר למכירות',s=>nf(s.multiples?.ps,1),s=>num(s.multiples?.ps),-1],
+  ['תשואת דיבידנד',s=>s.multiples?.dividend_yield==null?'אין נתון':nf(s.multiples.dividend_yield,1)+'%',s=>num(s.multiples?.dividend_yield),1],
+  ['צמיחה בהכנסות ברבעון האחרון',s=>pct(s._g),s=>s._g,1],['רווח נקי מההכנסות',s=>s._m==null?'אין נתון':nf(s._m,0)+'%',s=>s._m,1]];})();
+const cmpTable=(ss,fixed)=>`<div class="scroll"><table><thead><tr><th></th>${ss.map(s=>`<th><a href="#s-${esc(s.id)}">${nmh(s)}</a>${s.id===fixed?'':`<br><button class="btn" data-cmp="${esc(s.id)}" aria-pressed="true">הסרה</button>`}</th>`).join('')}</tr></thead><tbody>
+ ${CMPROWS.map(([l,f,g,dir])=>{let best=null;if(g&&ss.length>1){const vs=ss.map(g).filter(v=>v!=null);if(vs.length>1)best=dir>0?Math.max(...vs):Math.min(...vs)}
+  return `<tr><th>${l}</th>${ss.map(s=>`<td class="${best!=null&&g(s)===best?'best':''}">${f(s)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+const cmpSec=s=>{const others=P.compare.filter(id=>id!==s.id).map(stockOf).filter(Boolean).slice(0,2);const ss=[s,...others];
+ const sug=R.stocks.filter(x=>x.id!==s.id&&!others.includes(x)&&x._t.some(t=>s._t.includes(t))).slice(0,3);
+ return `${others.length?cmpTable(ss,s.id)+'<p class="note">בירוק: הנתון הטוב ביותר בכל שורה.</p>':`<p class="note">בחר עד 2 מניות להשוות אליהן את ${nmh(s)}.</p>`}
+ ${others.length<2?`<div class="tools"><label for="cmp-add" class="vh">הוספת מניה להשוואה</label><select id="cmp-add"><option value="">הוספת מניה להשוואה…</option>${R.stocks.filter(x=>x.id!==s.id&&!others.includes(x)).map(x=>`<option value="${esc(x.id)}">${esc(nm(x))} (${esc(x.ticker)})</option>`).join('')}</select></div>
+ ${sug.length&&!others.length?`<div class="chips">${sug.map(x=>`<button class="chip" data-cmp="${esc(x.id)}" aria-pressed="false">${nmh(x)}</button>`).join('')}</div>`:''}`:''}`};
+const wifAll=(mo,amt)=>{const rows=R.stocks.map(x=>({x,w:wifCalc(x,mo,amt)})).sort((a,b)=>(b.w.ok?b.w.r:-1e9)-(a.w.ok?a.w.r:-1e9));
+ return `<div class="scroll"><table class="stack"><thead><tr><th>מניה</th><th>שווה היום</th><th>שינוי</th><th>המדד באותה תקופה</th></tr></thead><tbody>${rows.map(({x,w})=>`<tr><td><a href="#s-${esc(x.id)}">${nmh(x)}</a></td><td dir="ltr">${w.ok?cur(x.currency)+nf(w.v,0):'אין נתון'}</td><td>${w.ok?pct(w.r):'<span class="note">ההיסטוריה קצרה יותר</span>'}</td><td>${w.ok&&w.br!=null?pct(w.br)+' <span class="note">'+esc(benchName(x))+'</span>':'אין נתון'}</td></tr>`).join('')}</tbody></table></div><p class="note">הסכום במטבע של כל מניה. בלי דיבידנדים, עמלות ומסים.</p>`};
 V.compare=()=>{const ss=P.compare.map(id=>R.stocks.find(s=>s.id===id)).filter(Boolean);
  if(!ss.length)return `<a class="back" href="#more">→ עוד</a><h2>השוואה</h2><div class="empty">בחר עד 3 מניות בכפתור "להשוואה" שבכרטיס שלהן, והן יופיעו כאן זו לצד זו.</div><h3>אפשר להתחיל מכאן</h3><div class="grid">${R.stocks.slice(0,4).map(card).join('')}</div>`;
  const rows=[['מחיר',s=>`<span dir="ltr">${cur(s.currency)}${nf(s.price?.value)}</span>`],['סוג',s=>(s.style==='growth'?'צמיחה':'ערך')+' · '+mkt(s)],['שווי שוק',s=>esc(s.market_cap_text||'אין נתון')],
@@ -591,6 +640,7 @@ const rng52=s=>{const now=nowPt(s.id);if(!now)return '';const from=now[0]-365*86
  <div class="r52bar"><i style="inset-inline-start:${pos.toFixed(1)}%" title="המחיר הנוכחי"></i></div>
  <div class="r52l"><span>שפל <b dir="ltr">${c}${nf(lo[1])}</b> <span class="note">${d(lo[0])}</span></span><span>שיא <b dir="ltr">${c}${nf(hi[1])}</b> <span class="note">${d(hi[0])}</span></span></div>
  <p class="note" style="margin:4px 0 0">מחושב מסגירות שבועיות ויומיות בגרף, בלי דיבידנדים. עוזר לראות אם המניה קרובה לשיא או לשפל של השנה.</p></div>`};
+const others_n=s=>{const n=P.compare.filter(id=>id!==s.id&&stockOf(id)).slice(0,2).length;return n?`מול ${n} ${n===1?'מניה':'מניות'}`:'עד 2 מניות'};
 V.stock=s=>{UI.al.sid=s.id;UI.pf.sid=s.id;const m=s.multiples||{},r=s.returns||{},b=s.benchmark||{},bal=s.balance||{};
  const rel=(s.related||[]).map(x=>`<li><b>${esc(x.relation_he)}:</b> ${esc(x.name)}${x.ticker?` <span dir="ltr" class="note">${esc(x.ticker)}</span>`:''}</li>`).join('');
  const sec=(id,title,sub,body)=>`<details class="sec" data-sec="${id}"${UI.sec.has(id)?' open':''}><summary><span>${title}</span>${sub?`<small>${sub}</small>`:''}</summary><div class="body">${body}</div></details>`;
@@ -631,7 +681,8 @@ V.stock=s=>{UI.al.sid=s.id;UI.pf.sid=s.id;const m=s.multiples||{},r=s.returns||{
   <div class="tools">${seg('rper',[['m1','חודש'],['y1','שנה'],['y5','5 שנים']],UI.rper)}</div>
   <p class="note">מקור התשואה: ${link(r.source_url,host(r.source_url)||'מקור')}</p>`)}
  ${sec('wif','מה אילו הייתי משקיע','חישוב לאחור',`<div class="calc"><label for="amt">אם השקעת</label><input type="number" id="amt" min="0" step="1000" value="${esc(UI.amt)}"><label for="wif-p" class="vh">מתי</label><select id="wif-p">${wifOpts(UI.wmo)}</select><span>היום היה לך</span><span class="res" id="amt-res" dir="ltr"></span><span class="note" id="amt-b" style="flex-basis:100%"></span><span class="note" id="amt-n" style="flex-basis:100%"></span></div>
-  <p class="note"><a href="#whatif">מחשבון מלא שמשווה את כל המניות</a></p>`)}
+  <details class="sub" id="wif-sub"><summary>אותו סכום בכל המניות באתר</summary><div id="wif-all"></div></details>`)}
+ ${sec('cmp','השוואה למניות אחרות',others_n(s),cmpSec(s))}
  ${sec('al','התראות על המניה',als.length?`${als.length} פעילות`:'עוד אין',`${als.map(x=>alRow(x,false)).join('')||'<p class="note">למשל: "תודיע לי אם היא יורדת 10%".</p>'}
   ${alForm(true)}<p class="note"><a href="#alerts">לכל ההתראות</a></p>`)}
  ${sec('news','חדשות',nn?`${nn} ידיעות`:'',`${lvs.length?`<h4 class="lvh">מבזקים אחרונים</h4><ul class="lv">${lvs.slice(0,12).map(lvRow).join('')}</ul><h4 class="lvh">ידיעות שבחרתי</h4>`:''}${(s.news||[]).map(n=>`<div class="item"><span class="note">${dt(n.date)} · ${esc(n.source)}</span><h3>${link(n.url,n.title_he)}</h3><p>${esc(n.summary_he)}</p></div>`).join('')||'<p class="note">אין כתבות.</p>'}
@@ -676,11 +727,12 @@ const drawMap=()=>{const box=$('#map');if(!box)return;let pts=[];try{pts=JSON.pa
   g.addEventListener('pointerenter',on);g.addEventListener('focus',on);g.addEventListener('pointerleave',()=>tip.hidden=true);g.addEventListener('blur',()=>tip.hidden=true);
   const go=()=>{location.hash='s-'+p.id};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter')go()})}};
 const calc=()=>{const o=$('#amt-res');if(!o)return;const s=R.stocks.find(x=>'s-'+x.id===location.hash.slice(1));if(!s)return;const w=wifText(s,+UI.wmo,+UI.amt||0);
- o.textContent=w.res;o.className='res '+(w.r==null?'':w.r>=0?'up':'down');$('#amt-b').textContent=w.b;$('#amt-n').textContent=w.n};
+ o.textContent=w.res;o.className='res '+(w.r==null?'':w.r>=0?'up':'down');$('#amt-b').textContent=w.b;$('#amt-n').textContent=w.n;
+ const wa=$('#wif-all');if(wa&&$('#wif-sub')?.open)wa.innerHTML=wifAll(+UI.wmo,+UI.amt||0)};
 let ro=null;
-const after=()=>{drawQ();drawMap();calc();drawPx();drawWif();pfPreview();alPreview();const nb=$('#nb-al'),nh=alHits().length;nb.hidden=!nh;nb.textContent=nh;if(ro)ro.disconnect();ro=new ResizeObserver(()=>{drawQ();drawMap();drawPx()});for(const b of $$('.svgbox'))ro.observe(b);
+const after=()=>{if(UI.goCmp){UI.goCmp=0;setTimeout(()=>document.querySelector('details[data-sec="cmp"]')?.scrollIntoView({block:'start'}),30)}drawQ();drawMap();calc();drawPx();drawWif();pfPreview();alPreview();const nb=$('#nb-al'),nh=alHits().length;nb.hidden=!nh;nb.textContent=nh;if(ro)ro.disconnect();ro=new ResizeObserver(()=>{drawQ();drawMap();drawPx()});for(const b of $$('.svgbox'))ro.observe(b);
  for(const s of $$('select[data-ui]')){const k=s.dataset.ui;s.value=k==='csort'?UI.csort:k==='fsort'?UI.fsort:k==='ctopic'?UI.cf.topic:UI.ff.topic}
- const c=P.compare.filter(id=>R.stocks.some(s=>s.id===id));$('#cbar').hidden=!c.length||location.hash==='#compare';$('#cbar-t').textContent=`${c.length} מניות להשוואה (עד 3)`};
+ const c=P.compare.filter(id=>R.stocks.some(s=>s.id===id));$('#cbar').hidden=!c.length||location.hash==='#compare'||UI.sec.has('cmp')&&location.hash.startsWith('#s-');$('#cbar-t').textContent=`${c.length} מניות להשוואה (עד 3)`};
 /* ---------- price history ---------- */
 const HS=(window.RADAR_HIST&&window.RADAR_HIST.series)||{};
 const DAY=864e5;
@@ -946,7 +998,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 });
 /* ---------- routing ---------- */
 const NAVS=['home','topics','candidates','feed','markets','mine','portfolio','alerts','whatif','compare','learn','more'];
-const GROUP={home:'home',candidates:'stocks',topics:'stocks',feed:'feed',mine:'me',portfolio:'me',alerts:'me',markets:'more',whatif:'more',compare:'more',learn:'more',more:'more'};
+const GROUP={feed:'home',home:'home',candidates:'stocks',topics:'stocks',feed:'feed',mine:'me',portfolio:'me',alerts:'me',markets:'more',whatif:'more',compare:'more',learn:'more',more:'more'};
 let lastHash=null;
 const render=(keep)=>{const h=location.hash.slice(1)||'home';let html,nav=GROUP[h]||'home';const y=scrollY;
  if(h.startsWith('s-')){const s=R.stocks.find(x=>'s-'+x.id===h);if(s){if(lastHash!==h&&!keep){P.views[s.id]=(P.views[s.id]||0)+1;save()}html=V.stock(s);nav='stocks'}}
@@ -958,31 +1010,37 @@ const render=(keep)=>{const h=location.hash.slice(1)||'home';let html,nav=GROUP[
 addEventListener('hashchange',()=>render());
 /* open sections on the stock page stay open on the next stock */
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details.sec'))return;const id=d.dataset.sec;if(d.open)UI.sec.add(id);else UI.sec.delete(id);if(d.open){if(id==='rep')drawQ();if(id==='wif')calc()}},true);
+document.addEventListener('toggle',e=>{if(e.target.id==='wif-sub'&&e.target.open)calc()},true);
 /* side-scrolling rails */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rail]');if(!b)return;const r=document.getElementById(b.dataset.rail);if(!r)return;const w=r.clientWidth*.85*(+b.dataset.dir);
  r.scrollBy({left:w,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 
 /* ---------- events ---------- */
 let lastBtn=null,lastAt=0;
+document.addEventListener('click',e=>{const o=e.target.closest('a[data-lvo]');if(o)lvOpen(o.dataset.lvo)},true);
 document.addEventListener('click',e=>{const t=e.target.closest('button,[data-go]');if(!t)return;const d=t.dataset;
+ if(d.lvhide){e.stopPropagation();lvHide(d.lvhide,t);return}
+ if(d.mkok){e.stopPropagation();LP.mk[d.mkok]=Date.now();lpSave();render(true);return}
+ if(t.id==='hmore'){UI.hn=(UI.hn||20)+20;render(true);return}
+ if(t.id==='cbar-go'){const cur_=location.hash.startsWith('#s-')?location.hash.slice(3):P.compare[0];UI.sec.add('cmp');UI.goCmp=1;if(location.hash==='#s-'+cur_)render(true);else location.hash='s-'+cur_;return}
  if(d.like||d.topic||d.more||d.star||d.cmp){const now=Date.now();if(t===lastBtn&&now-lastAt<700){e.stopPropagation();return}lastBtn=t;lastAt=now}
  if(d.star){e.stopPropagation();toggleStar(d.star);return}
  if(d.cmp){e.stopPropagation();toggleCmp(d.cmp);return}
  if(d.like){e.stopPropagation();setItem(d.like,+d.v,t);return}
  if(d.topic){e.stopPropagation();const tid=d.topic,v=+(d.v||1);setTopic(tid,v,t);return}
- if(d.more){e.stopPropagation();const m=document.getElementById(d.more);if(m){m.hidden=!m.hidden;if(m.hidden)UI.open.delete(d.more);else UI.open.add(d.more);t.setAttribute('aria-expanded',String(!m.hidden));t.textContent=m.hidden?'למה זה חשוב':'פחות פרטים'}return}
- if(d.seg){UI[d.seg]=d.v;render(true);return}
+ if(d.more){e.stopPropagation();const m=document.getElementById(d.more);if(m){m.hidden=!m.hidden;if(!m.hidden){const f=R.feed.find(x=>'m-'+x.id===d.more);if(f){for(const tp of f._t)bump(LP.tp,tp,.3);LP.n++;lpSave()}}if(m.hidden)UI.open.delete(d.more);else UI.open.add(d.more);t.setAttribute('aria-expanded',String(!m.hidden));t.textContent=m.hidden?'למה זה חשוב':'פחות פרטים'}return}
+ if(d.seg){UI[d.seg]=d.v;if(d.seg==='hf')UI.hn=20;render(true);return}
  if(d.cf){UI.cf[d.cf]=d.v;render(true);return}
  if(d.ff){UI.ff[d.ff]=d.v;render(true);return}
  if(d.def){const box=t.closest('.kv')?.nextElementSibling,open=t.getAttribute('aria-expanded')==='true';for(const b of $$('[data-def]'))b.setAttribute('aria-expanded','false');for(const x of $$('.def'))x.hidden=true;if(!box)return;if(open){box.hidden=true}else{t.setAttribute('aria-expanded','true');box.textContent=d.def+': '+(DEF[d.def]||'');box.hidden=false}return}
  if(d.go&&!e.target.closest('a,button')){location.hash=d.go.slice(1);return}
  if(t.id==='reset'){$('#dlg').hidden=false;$('#dlg-no').focus();return}
  if(t.id==='dlg-no'){$('#dlg').hidden=true;return}
- if(t.id==='dlg-yes'){P={items:{},topics:{},stars:[],views:{},compare:P.compare};save();$('#dlg').hidden=true;render(true);return}
+ if(t.id==='dlg-yes'){P={items:{},topics:{},stars:[],views:{},compare:P.compare};save();for(const k of ['stk','src','tp','hide','open','mk'])LP[k]={};LP.lang={he:0,en:0};LP.n=0;lpSave();$('#dlg').hidden=true;render(true);return}
  if(t.id==='cbar-clear'){P.compare=[];save();render(true);return}
 });
 document.addEventListener('keydown',e=>{const c=e.target.closest?.('[data-go]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=c.dataset.go.slice(1)}if(e.key==='Escape'){$('#dlg').hidden=true;$('#qres').hidden=true}});
-document.addEventListener('change',e=>{if(toolChange(e))return;const k=e.target.dataset?.ui;if(!k)return;const v=e.target.value;if(k==='csort')UI.csort=v;if(k==='fsort')UI.fsort=v;if(k==='ctopic')UI.cf.topic=v;if(k==='ftopic')UI.ff.topic=v;render(true)});
+document.addEventListener('change',e=>{if(e.target.id==='cmp-add'&&e.target.value){UI.sec.add('cmp');toggleCmp(e.target.value);return}if(toolChange(e))return;const k=e.target.dataset?.ui;if(!k)return;const v=e.target.value;if(k==='csort')UI.csort=v;if(k==='fsort')UI.fsort=v;if(k==='ctopic')UI.cf.topic=v;if(k==='ftopic')UI.ff.topic=v;render(true)});
 document.addEventListener('input',e=>{if(toolInput(e))return;
  if(e.target.id==='gq'){UI.gq=e.target.value;const q=UI.gq.trim();$('#gl').innerHTML=GL.filter(([t,d])=>!q||t.includes(q)||d.includes(q)).map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3><p class="note">${esc(d)}</p></div>`).join('')||'<p class="note">לא מצאתי מונח כזה. אפשר לשאול אותי בצ\'אט.</p>'}});
 
@@ -993,7 +1051,7 @@ const doSearch=()=>{const q=qi.value.trim().toLowerCase();if(!q){qr.hidden=true;
  hits=[...R.stocks.filter(s=>m(s.name_he)||m(s.name_en)||m(s.ticker)||m(s.sector_he)).map(s=>({h:'#s-'+s.id,t:nm(s),k:s.ticker})),
   ...TOPICS.filter(t=>m(t.name)).map(t=>({h:'#t-'+t.id,t:t.name,k:'נושא'})),
   ...R.markets.filter(x=>m(x.name_he)).map(x=>({h:'#markets',t:x.name_he,k:'מדד'})),
-  ...R.feed.filter(f=>m(f.title_he)||m(f.company)||m(f.ticker)).map(f=>({h:'#feed',t:f.title_he,k:'ידיעה'})),
+  ...R.feed.filter(f=>m(f.title_he)||m(f.company)||m(f.ticker)).map(f=>({h:'#home',t:f.title_he,k:'ידיעה'})),
   ...GL.filter(([t])=>m(t)).map(([t])=>({h:'#learn',t,k:'מונח',g:t}))].slice(0,10);hl=0;
  qr.innerHTML=hits.length?hits.map((x,i)=>`<a href="${esc(x.h)}" data-i="${i}" class="${i===0?'hl':''}">${esc(x.t)}<small>${esc(x.k)}</small></a>`).join(''):'<div class="note" style="padding:8px">לא נמצא. אפשר לבקש ממני בצ\'אט להוסיף מניה.</div>';qr.hidden=false};
 qi.addEventListener('input',doSearch);qi.addEventListener('focus',doSearch);
