@@ -106,11 +106,6 @@
       "name": "גלובס",
       "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585",
       "market": "il"
-    },
-    {
-      "name": "Google News עסקים",
-      "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
-      "market": "us"
     }
   ],
   "indices": {
