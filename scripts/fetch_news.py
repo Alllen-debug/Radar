@@ -320,7 +320,7 @@ def main():
                 note(src, True, len(got))
                 found += [(it, s["id"], mk, "news") for it in got]
             except Exception as e:  # noqa: BLE001
-                note(src, False, err=e)
+                note(src, False, err="%s: %s" % (s["ticker"], e))
             polite()
 
     for f in conf.get("market_feeds", []):
@@ -418,6 +418,16 @@ def main():
     print("live.json: %d items (%d new), %d quotes" % (len(keep), new, len(quotes)))
     for k, v in STATUS.items():
         print("  %-22s %s" % (k, v))
+    print("newest headlines per stock:")
+    for s in stocks:
+        mine = [x for x in keep if s["id"] in x["sids"]]
+        print("  %s: %d" % (s["ticker"], len(mine)))
+        for x in mine[:4]:
+            print("     %s | %s | %s" % (x["at"][5:16], x["src"][:20], x["t"][:90]))
+    gen = [x for x in keep if not x["sids"]]
+    print("  market-wide: %d" % len(gen))
+    for x in gen[:4]:
+        print("     %s | %s | %s" % (x["at"][5:16], x["src"][:20], x["t"][:90]))
     if not any(v.get("ok") for v in STATUS.values()):
         print("every source failed", file=sys.stderr)
         sys.exit(1)
