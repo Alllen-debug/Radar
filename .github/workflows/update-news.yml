@@ -1,0 +1,63 @@
+name: עדכון חדשות ומחירים
+
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'   # every 20 minutes (GitHub may start a run a few minutes late)
+  workflow_dispatch:            # the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radar-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Start from the news already on the site
+        run: |
+          if curl -fsSL --max-time 20 "${{ steps.pages.outputs.base_url }}/live.json?t=$(date +%s)" -o /tmp/prev.json \
+             && python3 -c "import json;d=json.load(open('/tmp/prev.json'));assert isinstance(d.get('items'),list)"; then
+            cp /tmp/prev.json site/live.json; echo "continuing from the published news"
+          else echo "starting from the copy in the repository"; fi
+
+      - name: Fetch news and prices
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python3 scripts/fetch_news.py
+
+      # Once a day the data is also saved in the repository. That keeps a copy,
+      # and keeps GitHub from pausing the schedule (it pauses after 60 quiet days).
+      - name: Daily copy in the repository
+        run: |
+          last=$(git log -1 --format=%cd --date=format-local:%Y-%m-%d -- site/live.json || true)
+          if [ "$last" = "$(date -u +%Y-%m-%d)" ]; then echo "already saved today"; exit 0; fi
+          git config user.name "radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/live.json site/live.js
+          if [ -f scripts/sec_cik.json ]; then git add scripts/sec_cik.json; fi
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "עותק יומי של החדשות $(date -u +%Y-%m-%d) [skip ci]"
+          git pull -q --rebase origin main || true
+          git push -q || echo "push failed; the site is still updated"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

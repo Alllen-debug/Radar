@@ -1,0 +1,30 @@
+{
+  "_about": "Settings for fetch_news.py. Stocks themselves come from site/data.js; this file only adds search names. A stock missing here still gets news by its English and Hebrew names.",
+  "keep_days": 10,
+  "max_items": 600,
+  "stocks": {
+    "us-vrt":  {"en": ["Vertiv"], "he": ["ורטיב"]},
+    "us-argx": {"en": ["argenx"], "he": ["ארג'נקס", "ארגנקס"]},
+    "us-mrvl": {"en": ["Marvell"], "he": ["מארוול"]},
+    "us-eog":  {"en": ["EOG Resources", "EOG"], "he": ["EOG"]},
+    "us-ctsh": {"en": ["Cognizant"], "he": ["קוגניזנט"]},
+    "us-all":  {"en": ["Allstate"], "he": ["אולסטייט"]},
+    "il-nxsn": {"en": ["NextVision", "Next Vision"], "he": ["נקסט ויז'ן", "נקסטוויז'ן", "נקסט-ויז'ן", "נקסט ויזן"], "gn_en": "\"NextVision\" OR \"Next Vision Stabilized\""},
+    "il-nvmi": {"en": ["Nova Ltd", "Nova Measuring", "NVMI"], "he": ["נובה"], "gn_en": "\"Nova Ltd\" OR NVMI", "gn_he": "\"נובה\" מניה", "yahoo_rss": "NVMI", "sec_ticker": "NVMI"},
+    "il-dsct": {"en": ["Discount Bank", "Israel Discount"], "he": ["דיסקונט"]},
+    "il-delg": {"en": ["Delta Galil"], "he": ["דלתא גליל", "דלתא ישראל"]}
+  },
+  "market_feeds": [
+    {"name": "גלובס", "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=585", "market": "il"},
+    {"name": "Yahoo Finance", "url": "https://finance.yahoo.com/news/rssindex", "market": "us"}
+  ],
+  "indices": {
+    "sp500": "^GSPC",
+    "ndx": "^NDX",
+    "ta125": "^TA125.TA",
+    "ta35": "TA35.TA",
+    "eem": "EEM",
+    "nifty50": "^NSEI",
+    "ibovespa": "^BVSP"
+  }
+}
