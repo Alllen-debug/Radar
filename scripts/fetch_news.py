@@ -142,7 +142,14 @@ def parse_feed(raw):
     return out
 
 
+# quote pages, option contracts and ticker lists are not news
+JUNK = re.compile(r"stock price, news, quote|interactive stock chart|\b(call|put) \([A-Z]{1,5}\d{6}[CP]|"
+                  r"tokenized stock|^([A-Z.]{1,6},){4,}|stock quote & history", re.I)
+
+
 def alias_hit(title, aliases):
+    if JUNK.search(title):
+        return False
     low = title.lower()
     for a in aliases:
         if not a:
@@ -182,7 +189,7 @@ def stock_conf(s, conf):
     c = dict(conf.get("stocks", {}).get(s["id"], {}))
     en = c.get("en") or [short_en(s.get("name_en", ""))]
     he = c.get("he") or ([s["name_he"]] if s.get("name_he") else [])
-    if s["exchange"] != "TASE" and s["ticker"] not in en:
+    if s["exchange"] != "TASE" and s["ticker"] not in en and not c.get("no_ticker"):
         en = en + [s["ticker"]]
     c["en"], c["he"] = en, he
     c.setdefault("gn_en", " OR ".join('"%s"' % a for a in en[:2]))
@@ -328,7 +335,10 @@ def main():
             got = parse_feed(fetch(f["url"], accept="application/rss+xml"))
             note(f["name"], True, len(got))
             for it in got:
-                it["source"] = it["source"] or f["name"]
+                src = it["source"]
+                if src and it["title"].endswith(" - " + src):
+                    it["title"] = it["title"][: -len(src) - 3].strip()
+                it["source"] = src or f["name"]
                 sid = None
                 for s in stocks:  # tag a market headline with a stock it names
                     c = stock_conf(s, conf)
@@ -385,7 +395,8 @@ def main():
             x["sids"].append(sid)
         if mk and not x.get("mk"):
             x["mk"] = mk
-    keep = [x for x in items.values() if parse_date(x["at"]) and parse_date(x["at"]) >= cutoff]
+    keep = [x for x in items.values() if parse_date(x["at"]) and parse_date(x["at"]) >= cutoff
+            and not JUNK.search(x["t"])]
     keep.sort(key=lambda x: x["at"], reverse=True)
     keep = keep[: conf.get("max_items", 600)]
 
