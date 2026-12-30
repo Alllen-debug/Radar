@@ -89,7 +89,18 @@ def chart(sym, rng, interval):
     cl = q.get("close") or []
     div = 100.0 if meta.get("currency") == "ILA" else 1.0
     pts = [(t, round(c / div, 4)) for t, c in zip(ts, cl) if c is not None]
-    return meta, pts
+    return meta, fix_scale(pts)
+
+
+def fix_scale(pts):
+    """Some TASE histories switch between agorot and shekels; put the older part on the newer scale."""
+    out = list(pts)
+    for i in range(len(out) - 1, 0, -1):
+        a, b = out[i - 1][1], out[i][1]
+        if a and b and (a / b > 30 or b / a > 30):
+            f = 0.01 if a / b > 30 else 100.0
+            out[:i] = [(t, round(v * f, 4)) for t, v in out[:i]]
+    return out
 
 
 CRUMB = {"v": None, "tried": False}
@@ -239,7 +250,7 @@ def main():
         sym = d["sym"]
         old = published("h/" + fname(sym)) if BASE else None
         px = prev_items.get(sym, {})
-        h = {"sym": sym}
+        h = {"sym": sym, "v": 2}
         try:
             meta, pts = chart(sym, "5d", "15m")
             note("גרפים: Yahoo", True)
@@ -264,7 +275,7 @@ def main():
         before = [p for p in pts if last_day and dt.datetime.fromtimestamp(p[0], dt.timezone.utc).strftime("%Y-%m-%d") < last_day]
         h["i"] = intraday
         h["w"] = pts[::2] if len(pts) > 200 else pts
-        fresh_daily = old and old.get("daily_at") == TODAY and old.get("d")
+        fresh_daily = old and old.get("v") == 2 and old.get("daily_at") == TODAY and old.get("d")
         if fresh_daily:
             h["d"], h["m"], h["daily_at"] = old["d"], old.get("m", []), old["daily_at"]
             prof = px.get("prof", {})
