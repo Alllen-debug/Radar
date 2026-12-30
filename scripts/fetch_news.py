@@ -300,6 +300,61 @@ def stooq_quote(sym):
             "cur": "USD", "src": "Stooq", "url": "https://stooq.com/q/?s=%s.us" % sym.lower()}
 
 
+
+# ---------- importance (0-6): decides what is pinned as "must know" ----------
+MACRO = re.compile(r"\b(Fed|FOMC|Powell|rate (cut|hike|decision)s?|cuts? (interest )?rates|raises? (interest )?rates|"
+                   r"interest rates?|CPI|inflation|jobs report|nonfarm|payrolls|recession|GDP|tariffs?|"
+                   r"Treasury yields?|bond yields|sell-?off|selloff|plunge[sd]?|tumble[sd]?|sinks?|soars?|"
+                   r"record high|all-time high|crash|bear market|correction)\b|"
+                   r"ריבית|בנק ישראל|הפדרל|הפד\b|אינפלציה|מדד המחירים|מיתון|מכסים|תשואות האג\"ח|שיא כל הזמנים|"
+                   r"שיא חדש|קריסה|צונח|צנח|נופל|מזנק|זינק|התרסקות", re.I)
+INDEX = re.compile(r"S&P|Nasdaq|Dow|Wall Street|וול סטריט|נאסד\"ק|ת\"א[- ]?(35|125|90)|הבורסה בת\"א|מדד ת\"א", re.I)
+EVENT = re.compile(r"\b(earnings|results|quarter(ly)?|guidance|outlook|forecast|revenue|profit|beats?|miss(es)?|"
+                   r"downgrade[sd]?|upgrade[sd]?|price target|acquir\w*|merger|buyout|takeover|deal|FDA|approval|"
+                   r"lawsuit|sues?|probe|investigation|CEO|resign\w*|layoffs?|buyback|dividend|offering|IPO|"
+                   r"contract|order)\b|דוח|רבעון|תחזית|הכנסות|רווח|הפסד|מיזוג|רכישת|רוכשת|עסקה|הנפקה|"
+                   r"דיבידנד|מנכ\"ל|התפטר|פיטורים|חוזה|הזמנה|תביעה|חקירה|שדרוג|הורדת המלצה|מחיר יעד", re.I)
+PREMIER = ("reuters", "bloomberg", "wall street journal", "wsj", "cnbc", "financial times", "ft.com", "associated press",
+           "ap news", "barron", "marketwatch", "גלובס", "כלכליסט", "דה מרקר", "themarker", "ice", "ביזפורטל", "sec edgar")
+TOKEN = re.compile(r"[a-z0-9\u0590-\u05ff]{3,}")
+STOP = set("the and for with from that this into its are was has have will after over amid says stock stocks shares "
+           "של על עם את זה כי גם אחרי לא הוא היא מניית מניות".split())
+
+
+def toks(t):
+    return {w for w in TOKEN.findall(t.lower()) if w not in STOP}
+
+
+def score_items(items):
+    tk = [toks(x["t"]) for x in items]
+    for i, x in enumerate(items):
+        t = x["t"]
+        src = x["src"].lower()
+        macro = bool(MACRO.search(t)) and (bool(INDEX.search(t)) or not x["sids"]) and x["kind"] != "filing"
+        ev = bool(x["sids"]) and bool(EVENT.search(t))
+        imp = 0
+        if macro:
+            imp += 3 if (INDEX.search(t) or re.search(r"Fed|FOMC|ריבית|בנק ישראל|הפד|אינפלציה|CPI", t, re.I)) else 2
+        if ev:
+            imp += 2
+        if x["kind"] == "filing":
+            imp += 2 if "8-K" in t or "6-K" in t else 1
+        if any(p in src for p in PREMIER):
+            imp += 1
+        # how many different sources ran the same story in the last day
+        srcs = {x["src"]}
+        if len(tk[i]) >= 3:
+            for j, y in enumerate(items):
+                if j == i or y["src"] in srcs:
+                    continue
+                inter = len(tk[i] & tk[j])
+                if inter >= 3 and inter / max(1, min(len(tk[i]), len(tk[j]))) >= 0.5:
+                    srcs.add(y["src"])
+        cov = len(srcs)
+        imp += min(cov - 1, 2)
+        x["imp"] = min(imp, 6)
+        x["cov"] = cov
+
 # ---------- main ----------
 def main():
     conf = json.load(open(CONF, encoding="utf-8"))
@@ -399,6 +454,7 @@ def main():
             and not JUNK.search(x["t"])]
     keep.sort(key=lambda x: x["at"], reverse=True)
     keep = keep[: conf.get("max_items", 600)]
+    score_items(keep)
 
     # ---- prices ----
     quotes = dict(old.get("quotes", {}))
@@ -429,6 +485,9 @@ def main():
     print("live.json: %d items (%d new), %d quotes" % (len(keep), new, len(quotes)))
     for k, v in STATUS.items():
         print("  %-22s %s" % (k, v))
+    print("must-know candidates (imp>=4, last 36h):")
+    for x in [x for x in keep if x.get("imp", 0) >= 4 and parse_date(x["at"]) > NOW - dt.timedelta(hours=36)][:12]:
+        print("     imp %d cov %d | %s | %s" % (x["imp"], x["cov"], x["src"][:18], x["t"][:90]))
     print("newest headlines per stock:")
     for s in stocks:
         mine = [x for x in keep if s["id"] in x["sids"]]
